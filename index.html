@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440, initial-scale=1" />
+<title>COMMAND — Centro de Operaciones de Contenido Político</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: {
+            50: '#FDFBF7',
+            100: '#F7F4EF',
+            200: '#EFEAE1',
+            300: '#E8E2D9',
+          },
+          navy: {
+            DEFAULT: '#2A1810',
+            50: '#F5EBDD',
+            100: '#E8D9C9',
+            200: '#A89280',
+            300: '#6B5544',
+            400: '#2A1810',
+            500: '#1A0E08',
+            600: '#0E0805',
+          },
+          brand: {
+            DEFAULT: '#E2700A',
+            50: '#FDF1E0',
+            100: '#F8DCBE',
+            200: '#F0B57F',
+            300: '#E89348',
+            400: '#E2700A',
+            500: '#B85A08',
+            600: '#8A4308',
+            700: '#5A2A05',
+            800: '#3A1B03',
+          },
+          wine: {
+            DEFAULT: '#8B1A2E',
+            50: '#FBEEF0',
+            100: '#F4D3D8',
+            200: '#D88895',
+            300: '#A93346',
+            400: '#8B1A2E',
+            500: '#6A1323',
+          },
+          forest: {
+            DEFAULT: '#2D5A27',
+            50: '#EDF3EB',
+            100: '#CFE0CA',
+            200: '#88AC81',
+            300: '#4E7B45',
+            400: '#2D5A27',
+            500: '#1F4019',
+          },
+          amber2: {
+            DEFAULT: '#C48414',
+            50: '#FAF1DC',
+            100: '#F2DDA4',
+            200: '#D4A847',
+          },
+          sand: '#E8E2D9',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          'panel': '0 1px 2px rgba(42,24,16,0.04), 0 4px 12px rgba(42,24,16,0.06)',
+          'card': '0 1px 2px rgba(42,24,16,0.05), 0 2px 6px rgba(42,24,16,0.04)',
+          'pop': '0 8px 24px rgba(42,24,16,0.12), 0 2px 6px rgba(42,24,16,0.08)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html, body { background: #F7F4EF; color: #2A1810; font-family: 'DM Sans', system-ui, sans-serif; }
+  body { margin: 0; }
+  .num { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-feature-settings: 'tnum'; }
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+  .smallcaps { letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; font-weight: 600; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #E8E2D9; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c8bfae; }
+
+  /* ticker */
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track { animation: ticker 90s linear infinite; }
+
+  /* shimmer for loading */
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  .shimmer { background: linear-gradient(90deg, #EFEAE1 0%, #F7F4EF 50%, #EFEAE1 100%); background-size: 800px 100%; animation: shimmer 1.4s linear infinite; }
+
+  /* dotted-bg placeholders */
+  .placeholder-stripes {
+    background-image: repeating-linear-gradient(135deg, rgba(27,42,74,0.05) 0, rgba(27,42,74,0.05) 1px, transparent 1px, transparent 8px);
+    border: 1px dashed rgba(27,42,74,0.18);
+  }
+
+  /* fade-in */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px);} to { opacity:1; transform: translateY(0);} }
+  .fade-up { animation: fadeUp 0.45s cubic-bezier(.2,.7,.3,1) both; }
+  .fade-up.d1 { animation-delay: .06s }
+  .fade-up.d2 { animation-delay: .14s }
+  .fade-up.d3 { animation-delay: .22s }
+  .fade-up.d4 { animation-delay: .3s }
+
+  /* drawer slide */
+  @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  .slide-in { animation: slideIn .35s cubic-bezier(.2,.7,.3,1) both; }
+
+  /* peru map hover */
+  .peru-dep { transition: filter .15s ease, stroke-width .15s ease; cursor: pointer; }
+  .peru-dep:hover { filter: brightness(0.92); stroke-width: 1.4; }
+  .peru-dep.active { stroke: #2A1810; stroke-width: 2; }
+
+  /* checkbox */
+  .chk { width:16px;height:16px;border:1.5px solid #E2700A;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer; flex-shrink: 0; background:#fff;}
+  .chk.on { background:#E2700A; border-color:#E2700A; }
+  .chk.on::after { content:""; width:8px;height:5px; border-left:1.5px solid #FDFBF7; border-bottom:1.5px solid #FDFBF7; transform: rotate(-45deg) translate(1px,-1px); }
+
+  /* Leaflet map styles */
+  .leaflet-container { background: #F7F4EF; }
+  .leaflet-tile { filter: brightness(0.95); }
+  .leaflet-control { font-family: 'DM Sans', system-ui, sans-serif; }
+  .leaflet-control-attribution { display: none; }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Leaflet CSS & JS (local) -->
+<link rel="stylesheet" href="lib/leaflet.css">
+<script src="lib/leaflet.js"></script>
+
+<!-- React + Babel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="src/data.jsx"></script>
+<script src="src/peru-geojson.js"></script>
+<script type="text/babel" src="src/primitives.jsx"></script>
+<script type="text/babel" src="src/layout.jsx"></script>
+<script type="text/babel" src="src/section-brief.jsx"></script>
+<script type="text/babel" src="src/section-radar.jsx"></script>
+<script type="text/babel" src="src/section-mapa.jsx"></script>
+<script type="text/babel" src="src/section-simulador.jsx"></script>
+<script type="text/babel" src="src/section-contenido.jsx"></script>
+<script type="text/babel" src="src/section-memoria.jsx"></script>
+<script type="text/babel" src="src/section-legado.jsx"></script>
+<script type="text/babel" src="src/section-sentimiento.jsx"></script>
+<script type="text/babel" src="src/section-inteligencia.jsx"></script>
+<script type="text/babel" src="src/taller-modal.jsx"></script>
+<script type="text/babel" src="src/app.jsx"></script>
+</body>
+</html>
